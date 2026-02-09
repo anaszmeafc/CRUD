@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Document</title>
+</head>
+<body>
+  <form>
+    <p>Pour les profs : </p>
+    <input placeholder="nom" type="text" id="nom1" name="nom">
+    <input placeholder="age" type="text" id="age1" name="age">
+    <input placeholder="email" type="text" id="email1" name="email">
+    <input placeholder="matricule du professeur" type="text" id="identifiant1" name="identifiant">
+  </form>
+  <button id="enregistrerProf"> Enregistrer le prof</button>
+  <button id="reset"> reset</button>
+
+  <form>
+    <p>Pour les élèves : </p>
+    <input placeholder="nom" type="text" id="nom2" name="nom">
+    <input placeholder="age" type="text" id="age2" name="age">
+    <input placeholder="email" type="text" id="email2" name="email">
+    <input placeholder="identifiant" type="text" id="identifiant2" name="identifiant">
+  </form>
+  <button id="enregistrerEleve"> Enregistrer l'élève</button>
+  <button id="reset"> reset</button>
+
+  <button id="dashboard"> dashboard</button>
+  <p> Total des inscrits : </p>
+
+
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Age</th>
+      <th>email</th>
+      <th>identifiant</th>
+      <th>Action</th>
+    </tr>
+    <tr>
+      <td>Ayse Kahya</td>
+      <td>25</td>
+      <td>email@</td>
+      <td>146802</td>
+      <td>
+        <button id="bouton_editer">Editer</button>
+        <button id="bouton_effacer">Effacer</button>
+      </td>
+    </tr>
+  </table>
+  
+</body>
+<script src="script.js"></script>
+</html>

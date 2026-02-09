@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD JS</title>
+</head>
+<body>
+
+
+  <button id="btn-ajout">Ajout visiteur</button>
+  <button id="btn-liste">Liste utilisateurs</button>
+  <button id="btn-dashboard">Dashboard</button>
+
+  <hr>
+
+
+  <h2>Ajout visiteur</h2>
+  <form id="formulaire-utilisateur">
+    <label>Nom :</label>
+    <input id="nom" type="text"><br>
+
+    <label>Âge :</label>
+    <input id="age" type="number"><br>
+
+    <label>Email :</label>
+    <input id="email" type="email"><br>
+
+    <label>Identifiant :</label>
+    <input id="identifiant" type="text"><br>
+
+    <button type="submit">Inscription</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <hr>
+
+
+  <h2>Liste utilisateurs</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Âge</th>
+        <th>Email</th>
+        <th>Identifiant</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tableau-utilisateurs"></tbody>
+  </table>
+
+  <hr>
+
+ 
+  <h2>Dashboard</h2>
+  <p>Total des inscrits : <span id="compteur-total">0</span></p>
+
+  <script src="javascript.js"></script>
+</body>
+</html>

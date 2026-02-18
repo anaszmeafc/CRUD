@@ -1,0 +1,292 @@
+<!DOCTYPE html>     
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Example</title> 
+</head>
+<body>
+
+<nav>
+  <a href="#" id="ajoutBtn">ajout visiteur</a>
+  <a href="#" id="listBtn">liste utilisateurs</a>
+  <a href="#" id="dashBtn">dashboard</a>
+</nav>
+
+<<<<<<< HEAD
+<form id="formVisiteur">
+    <h3>Inscription Visiteur</h3>
+    <input type="text" id="username" placeholder="nom visiteur" required>
+    <input type="email" id="email" placeholder="email visiteur" required>
+    <input type="number" id="age" placeholder="age visiteur" required>
+    <input type="text" id="identifiant" placeholder="id visiteur" required>
+    <button type="submit">inscription visiteur</button>
+    <button type="reset">reset</button>
+</form>
+
+<form id="formProf" style="display:none;">
+    <h3>Inscription Professeur</h3>
+    <input type="text" id="p_username" placeholder="nom prof" required>
+    <input type="email" id="p_email" placeholder="email prof" required>
+    <input type="number" id="p_age" placeholder="age prof" required>
+    <input type="text" id="p_identifiant" placeholder="id prof" required>
+    <button type="submit">inscription professeur</button>
+    <button type="reset">reset</button>
+=======
+
+<form action="formulaire">
+   <input type="text" id="username" name="username" placeholder="votre nom" required>
+    <input type="email" id="email" name="email" placeholder="votre email" required>
+    <input type="number" name="age" id="age" placeholder="vote age" required>
+    <input type="text" name="identifiant" id="identifiant" placeholder="votre identifiant" required>
+    <button class="save">inscription </button>
+    <button id="reset">reset</button>
+>>>>>>> parent of 5051ef3 (Essebbar_El_Mehdi(crudV2))
+</form>
+
+<div id="userListContainer">
+    <h2>Liste des utilisateurs</h2>
+    <ul id="userList"></ul>
+<<<<<<< HEAD
+    <button id="resetlist">effacer tout</button>
+=======
+     <button id="resetlist">effacer</button>
+    <button id="editButton">editer</button>
+>>>>>>> parent of 5051ef3 (Essebbar_El_Mehdi(crudV2))
+</div>
+
+<div id="dashboardContainer">
+    <h2>Dashboard</h2>
+<<<<<<< HEAD
+    visiteurs : <span id="userCount">0</span><br>
+    professeurs : <span id="professorCount">0</span><br>
+    <strong>Total : <span id="totalCount">0</span></strong>
+=======
+    compteur d'utilisateurs inscrits : <span id="userCount"></span>
+
+   
+>>>>>>> parent of 5051ef3 (Essebbar_El_Mehdi(crudV2))
+</div>
+
+
+<script>
+<<<<<<< HEAD
+const fVisiteur = document.getElementById("formVisiteur");
+const fProf = document.getElementById("formProf");
+const listCont = document.getElementById("userListContainer");
+const dashCont = document.getElementById("dashboardContainer");
+
+const utilisateurs = [];
+const professeurs = [];
+
+[fVisiteur, fProf].forEach(f => {
+    f.style.width = "250px";
+    f.style.padding = "10px";
+    f.querySelectorAll("input").forEach(i => {
+        i.style.display = "block";
+        i.style.marginBottom = "10px";
+        i.style.width = "100%";
+    });
+});
+
+
+document.getElementById("ajoutBtn").addEventListener("click", () => {
+    showSection(fVisiteur);
+});
+
+document.getElementById("ajoutProfBtn").addEventListener("click", () => {
+    showSection(fProf);
+});
+
+document.getElementById("listBtn").addEventListener("click", () => {
+    showSection(listCont);
+    const ul = document.getElementById("userList");
+    ul.innerHTML = "";
+    utilisateurs.forEach(u => (ul.innerHTML += `<li>[Visiteur] ${u.username}</li>`));
+    professeurs.forEach(p => (ul.innerHTML += `<li>[Prof] ${p.username}</li>`));
+});
+
+document.getElementById("dashBtn").addEventListener("click", () => {
+    showSection(dashCont);
+    document.getElementById("userCount").textContent = utilisateurs.length;
+    document.getElementById("professorCount").textContent = professeurs.length;
+    document.getElementById("totalCount").textContent = utilisateurs.length + professeurs.length;
+});
+
+function showSection(section) {
+    [fVisiteur, fProf, listCont, dashCont].forEach(s => s.style.display = "none");
+    section.style.display = "block";
+}
+
+
+fVisiteur.addEventListener("submit", (e) => {
+    e.preventDefault();
+    utilisateurs.push({
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        age: document.getElementById("age").value,
+        identifiant: document.getElementById("identifiant").value
+    });
+    alert("Visiteur enregistré");
+    fVisiteur.reset();
+});
+
+
+fProf.addEventListener("submit", (e) => {
+    e.preventDefault();
+    professeurs.push({
+        username: document.getElementById("p_username").value,
+        email: document.getElementById("p_email").value,
+        age: document.getElementById("p_age").value,
+        identifiant: document.getElementById("p_identifiant").value
+    });
+    alert("Professeur enregistré");
+    fProf.reset();
+});
+
+document.getElementById("resetlist").addEventListener("click", () => {
+    utilisateurs.length = 0;
+    professeurs.length = 0;
+    document.getElementById("userList").innerHTML = "";
+});
+=======
+  
+
+
+const form = document.querySelector("form");
+form.style.display = "block";
+form.style.width = "200px";
+form.style.marginBottom= "15px";
+form.style.padding= "10px";
+
+
+const inputs = form.querySelectorAll("input");
+inputs.forEach(input => {
+    input.style.display = "block";
+    input.style.marginBottom = "10px";
+    input.style.width = "100%";
+    input.style.padding = "8px";
+    input.style.boxSizing = "border-box";
+});
+
+const data ={
+    username: document.getElementById("username"),
+    email: document.getElementById("email"),
+    age: document.getElementById("age"),
+    identifiant: document.getElementById("identifiant")
+};
+const utilisateurs =[];
+const saveButton = document.querySelector(".save");
+saveButton.addEventListener("click", function(event) {
+    const utilisateur = {
+        username: data.username.value,
+        email: data.email.value,
+        age: data.age.value,
+        identifiant: data.identifiant.value
+    };      
+  
+    if(utilisateur.username === "" || utilisateur.email === "" || utilisateur.age === "" || utilisateur.identifiant === ""){
+        alert("veuillez remplir tous les champs");
+    }
+    else   
+      utilisateurs.push(utilisateur);
+    alert("utilisateur ajouté !");
+    event.preventDefault();
+
+});
+
+
+const editButton = document.getElementById("editButton");
+editButton.addEventListener("click", function(event) {
+    if (utilisateurs.length === 0) {
+        alert("Aucun utilisateur à éditer !");
+        return;
+    }
+
+    const identifiantToEdit = prompt("Entrez l'identifiant de l'utilisateur à éditer :");
+    const utilisateur = utilisateurs.find(user => user.identifiant === identifiantToEdit);
+
+    if (!utilisateur) {
+        alert("Utilisateur non trouvé !");
+        return;
+    }
+
+    const newUsername = prompt("Entrez le nouveau nom :", utilisateur.username);
+    const newEmail =  prompt("Entrez le nouvel email :", utilisateur.email);
+    const newAge =  prompt("Entrez le nouvel âge :", utilisateur.age);
+
+    if (newUsername !== null) utilisateur.username = newUsername;
+    if (newEmail !== null) utilisateur.email = newEmail;
+    if (newAge !== null) utilisateur.age = newAge;
+
+    alert("Utilisateur mis à jour !");  
+});
+
+const resetButton = document.getElementById("reset");
+resetButton.addEventListener("click", function(event) {
+        document.getElementById("username").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("identifiant").value = "";
+});
+
+const resetListButton = document.getElementById("resetlist");
+const userList = document.getElementById("userList");
+
+resetListButton.addEventListener("click", function (event) {
+
+    if (utilisateurs.length === 0) {
+        alert("Aucun utilisateur à supprimer !");
+    } else {
+        utilisateurs.length = 0;
+        userList.innerHTML = "";
+        alert("La liste des utilisateurs a été effacée !");
+    }
+});
+
+
+
+const ajoutBtn = document.getElementById("ajoutBtn");
+const listBtn = document.getElementById("listBtn");
+const dashBtn = document.getElementById("dashBtn");
+
+ajoutBtn.addEventListener("click", function(event) {
+    form.style.display = "block";
+    document.getElementById("userListContainer").style.display = "none";
+    document.getElementById("dashboardContainer").style.display = "none";
+});
+
+listBtn.addEventListener("click", function(event) {
+    form.style.display = "none";
+    document.getElementById("dashboardContainer").style.display = "none";
+    const userListContainer = document.getElementById("userListContainer");
+    const userList = document.getElementById("userList");
+    userList.innerHTML = "";
+    utilisateurs.forEach(function(utilisateur) {
+        const listItem = document.createElement("li");
+        listItem.textContent = `Nom: ${utilisateur.username}, Email: ${utilisateur.email}, Age: ${utilisateur.age}, Identifiant: ${utilisateur.identifiant}`;
+        userList.appendChild(listItem);
+    });
+    userListContainer.style.display = "block";
+});
+
+dashBtn.addEventListener("click", function(event) {
+    form.style.display = "none";
+    document.getElementById("userListContainer").style.display = "none";
+    document.getElementById("dashboardContainer").style.display = "block";
+    const userCount = document.getElementById("userCount");
+    userCount.textContent = utilisateurs.length;
+
+});
+
+
+
+>>>>>>> parent of 5051ef3 (Essebbar_El_Mehdi(crudV2))
+</script>
+
+
+
+</body>
+
+
+</html>
